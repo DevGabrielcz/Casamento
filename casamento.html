@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Dervair & Ana · Nosso Casamento · 30 de Abril</title>
+    <!-- Google Fonts: Elegantes e românticas -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (ícones delicados) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fbf7f0;  /* tom de papel envelhecido */
+            font-family: 'Cormorant Garamond', serif;
+            color: #2d241f;
+            padding: 2rem 1.2rem;
+            position: relative;
+        }
+
+        /* fundo com florais delicados (overlay) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 170, 130, 0.08) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* container principal estilo "cartão de convite" */
+        .invitation-card {
+            max-width: 880px;
+            margin: 0 auto;
+            background: #fffef9;
+            border-radius: 4px 60px 4px 60px;
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(200, 170, 140, 0.2);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* borda floral superior e inferior */
+        .floral-border-top {
+            height: 36px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="%23f2e5d8" d="M0,0 C200,20 400,0 600,20 C800,40 1000,20 1200,0 L1200,40 L0,40 Z" opacity="0.6"/><path fill="%23e9d9ca" d="M0,8 C150,24 350,8 600,24 C850,40 1050,24 1200,8 L1200,40 L0,40 Z" opacity="0.4"/><circle cx="150" cy="16" r="4" fill="%23dbbd9b" opacity="0.7"/><circle cx="450" cy="22" r="3.5" fill="%23dbbd9b" opacity="0.7"/><circle cx="750" cy="18" r="4" fill="%23dbbd9b" opacity="0.7"/><circle cx="1050" cy="24" r="3.5" fill="%23dbbd9b" opacity="0.7"/></svg>') repeat-x top;
+            background-size: 240px 36px;
+        }
+
+        .floral-border-bottom {
+            height: 36px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="%23f2e5d8" d="M0,40 C200,20 400,40 600,20 C800,0 1000,20 1200,40 L1200,0 L0,0 Z" opacity="0.6"/><path fill="%23e9d9ca" d="M0,32 C150,16 350,32 600,16 C850,0 1050,16 1200,32 L1200,0 L0,0 Z" opacity="0.4"/><circle cx="150" cy="24" r="4" fill="%23dbbd9b" opacity="0.7"/><circle cx="450" cy="18" r="3.5" fill="%23dbbd9b" opacity="0.7"/><circle cx="750" cy="22" r="4" fill="%23dbbd9b" opacity="0.7"/><circle cx="1050" cy="16" r="3.5" fill="%23dbbd9b" opacity="0.7"/></svg>') repeat-x bottom;
+            background-size: 240px 36px;
+            transform: rotate(180deg);
+            margin-top: -2px;
+        }
+
+        .content-inner {
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        @media (min-width: 680px) {
+            .content-inner {
+                padding: 2.8rem 3rem 3.5rem;
+            }
+        }
+
+        /* decoração floral com ícones (canto superior esquerdo/direito) */
+        .floral-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.8rem;
+            opacity: 0.4;
+            color: #cfa97c;
+            pointer-events: none;
+            font-family: 'Playfair Display', serif;
+        }
+        .floral-right {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.4;
+            color: #cfa97c;
+            pointer-events: none;
+            transform: rotate(10deg);
+        }
+        .invitation-card {
+            position: relative;
+        }
+
+        /* frase de abertura romântica */
+        .opening-phrase {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #b28b66;
+            text-transform: uppercase;
+            font-weight: 400;
+            border-top: 1px solid #f0e1d2;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1rem;
+            padding-top: 0.8rem;
+        }
+
+        .verse-line {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #6e4f34;
+            font-weight: 500;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .names-large {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            font-weight: 700;
+            color: #3e2a1f;
+            letter-spacing: 1px;
+            margin: 0.5rem 0 0.2rem;
+            word-break: keep-all;
+        }
+        @media (min-width: 560px) {
+            .names-large {
+                font-size: 4.8rem;
+            }
+        }
+
+        .ampersand-floral {
+            display: inline-block;
+            margin: 0 0.2rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23bf8f68" width="18px" height="18px"><path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8 S16.41,20,12,20z M12,6c-3.31,0-6,2.69-6,6s2.69,6,6,6s6-2.69,6-6S15.31,6,12,6z"/></svg>') no-repeat center;
+            background-size: contain;
+            width: 28px;
+            height: 28px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .sub-moment {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #7e6248;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            background: #fef7ef;
+            display: inline-block;
+            width: auto;
+            margin: 1rem auto;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            box-shadow: inset 0 0 0 1px #f8ede2, 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .data-block {
+            text-align: center;
+            margin: 2rem 0 1.2rem;
+            background: #fffbf5;
+            padding: 1rem;
+            border-radius: 48px;
+        }
+        .dia-mes {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #a66f44;
+            letter-spacing: 6px;
+        }
+        .ano-destaque {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #8f6848;
+        }
+        .hora-icone {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: #f2e7dd;
+            display: inline-block;
+            padding: 0.2rem 1.8rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* box da igreja com detalhe de folhagem */
+        .church-box {
+            background: #fef6ed;
+            border-radius: 56px 24px 56px 24px;
+            padding: 1.6rem 1.2rem;
+            margin: 2rem 0 1.5rem;
+            text-align: center;
+            border: 1px solid #eedbcb;
+            box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .church-box:before {
+            content: "❦";
+            font-size: 1.8rem;
+            color: #e0bc97;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #fffef9;
+            padding: 0 8px;
+        }
+        .church-box:after {
+            content: "❦";
+            font-size: 1.8rem;
+            color: #e0bc97;
+            position: absolute;
+            bottom: -15px;
+            right: 20px;
+            background: #fffef9;
+            padding: 0 8px;
+        }
+        .igreja-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #4f3626;
+        }
+        .endereco-completo {
+            font-size: 1.05rem;
+            margin: 0.6rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .endereco-detalhe {
+            background: #fff2e6;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .versiculo-card {
+            text-align: center;
+            background: #fcf4ea;
+            padding: 1.2rem;
+            border-radius: 60px;
+            margin: 1.8rem 0;
+            font-size: 1.1rem;
+            font-style: italic;
+            font-weight: 500;
+            border-left: 4px solid #dcb48b;
+            border-right: 4px solid #dcb48b;
+        }
+
+        /* mapa estilizado com flores */
+        .map-floral-section {
+            margin: 2rem 0 0.5rem;
+            background: #fffcf7;
+            border-radius: 48px;
+            padding: 0.6rem 0.8rem 1.2rem;
+            border: 1px solid #eedbcb;
+        }
+        .map-title-deco {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #966b45;
+        }
+        .flower-icon {
+            font-size: 1.4rem;
+            color: #d49c6c;
+        }
+        .map-container {
+            border-radius: 32px;
+            overflow: hidden;
+            margin: 1rem 0 0.6rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+        iframe {
+            width: 100%;
+            height: 340px;
+            border: 0;
+            display: block;
+        }
+        .map-helper {
+            text-align: center;
+            font-size: 0.8rem;
+            background: #f9efE5;
+            display: inline-block;
+            width: auto;
+            margin-top: 8px;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+        .btn-google-maps {
+            background: #e8d9cc;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #4d3522;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            margin: 0.5rem 0;
+        }
+        .btn-google-maps:hover {
+            background: #dbcbbd;
+            transform: scale(1.02);
+        }
+        .footer-love {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            border-top: 1px dashed #eedbcb;
+            padding-top: 1.5rem;
+            color: #b28a64;
+        }
+        .copy-end-btn {
+            background: none;
+            border: none;
+            font-size: 0.7rem;
+            color: #bb946f;
+            cursor: pointer;
+            margin-left: 6px;
+            transition: 0.2s;
+        }
+        .small-flower {
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        @media (max-width: 500px) {
+            .names-large {
+                font-size: 2.8rem;
+            }
+            .dia-mes {
+                font-size: 2rem;
+            }
+            .content-inner {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="invitation-card">
+    <div class="floral-border-top"></div>
+    <div class="floral-left"><i class="fas fa-leaf"></i> <i class="fas fa-seedling"></i></div>
+    <div class="floral-right"><i class="fas fa-feather-alt"></i> <i class="fas fa-flower"></i></div>
+    <div class="content-inner">
+        <!-- frase inicial -->
+        <div style="text-align: center;">
+            <span class="opening-phrase">✧ Entre laços de amor ✧</span>
+            <div class="verse-line">queremos compartilhar com você</div>
+            <div class="verse-line">o momento mais sublime de nossas vidas</div>
+        </div>
+
+        <!-- Nomes principais com flor entre -->
+        <div class="names-large">
+            Dervair <span class="ampersand-floral"></span> Ana
+        </div>
+        <div style="text-align: center; margin-top: -0.5rem;">
+            <span class="sub-moment"><i class="fas fa-heart" style="color:#e2b487;"></i> juntos diremos um SIM para sempre <i class="fas fa-heart" style="color:#e2b487;"></i></span>
+        </div>
+
+        <!-- data e hora -->
+        <div class="data-block">
+            <div class="dia-mes">ABRIL · 30</div>
+            <div class="ano-destaque">dois mil e vinte e seis</div>
+            <div class="hora-icone"><i class="far fa-clock"></i> 18:00</div>
+        </div>
+
+        <!-- local da igreja com detalhes florais -->
+        <div class="church-box">
+            <div class="igreja-titulo"><i class="fas fa-church"></i> Igreja Universal do Reino de Deus</div>
+            <div class="endereco-completo">
+                <i class="fas fa-map-marker-alt"></i> Em frente a rodoviária · Setor Bosque
+                <span class="endereco-detalhe">Lote 250</span>
+            </div>
+            <div style="font-size: 0.9rem; color:#6c4f38;"><i class="fas fa-location-dot"></i> Av. Bosque, 250 - Centro, Formosa-GO, 73801-340</div>
+            <div style="margin-top: 6px;"><i class="fas fa-tree"></i> Formosa · Goiás <i class="fas fa-tree"></i></div>
+        </div>
+
+        <!-- versículo bíblico com moldura -->
+        <div class="versiculo-card">
+            <i class="fas fa-feather-alt" style="margin-right: 8px; color:#b8895f;"></i> 
+            “Assim, eles já não são dois, mas sim uma só carne.<br> Portanto, o que Deus uniu, ninguém o separe.”
+            <div style="margin-top: 8px; font-size: 0.8rem; font-style: normal;">Mateus 19:6</div>
+        </div>
+
+        <!-- MAPA com o endereço correto (Google Maps integrado) -->
+        <div class="map-floral-section">
+            <div class="map-title-deco">
+                <i class="fas fa-flower flower-icon"></i>   Nossa localização   <i class="fas fa-flower flower-icon"></i>
+            </div>
+            <div class="map-container">
+                <!-- Iframe com o local exato: Igreja Universal, Av. Bosque, 250, Formosa-GO -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3829.793992879232!2d-47.3407198!3d-15.5507855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9350a302369990bd%3A0x6eed33785a270fda!2sIgreja%20Universal!5e0!3m2!1spt-BR!2sbr!4v1744050000000!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div style="text-align: center;">
+                <a href="https://www.google.com/maps/place/Igreja+Universal/@-15.5507855,-47.3381442,17z/data=!4m5!3m4!1s0x9350a302369990bd:0x6eed33785a270fda!8m2!3d-15.5507855!4d-47.3381442?hl=pt-BR" target="_blank" class="btn-google-maps">
+                    <i class="fab fa-google"></i> Abrir no Google Maps & obter rotas
+                </a>
+                <div class="map-helper">
+                    <i class="fas fa-directions"></i> Av. Bosque, 250, Centro - Formosa/GO | Em frente à rodoviária
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-love">
+            <i class="fas fa-heart" style="color:#e2b487;"></i>  Com muita alegria, aguardamos você!  <i class="fas fa-heart" style="color:#e2b487;"></i>
+            <div style="font-size: 0.7rem; margin-top: 10px;">
+                <i class="fas fa-seedling"></i> “O que Deus uniu, ninguém separe” <i class="fas fa-seedling"></i>
+            </div>
+            <!-- botãozinho elegante para copiar endereço -->
+            <button id="copyAddressBtn" style="background: #f7efe7; border: 1px solid #e3cfbe; border-radius: 50px; padding: 4px 12px; font-size: 0.7rem; margin-top: 12px; cursor: pointer; font-family: inherit;"><i class="far fa-copy"></i> Copiar endereço completo</button>
+        </div>
+    </div>
+    <div class="floral-border-bottom"></div>
+</div>
+
+<script>
+    // Endereço completo e informações práticas
+    const fullAddress = "Igreja Universal do Reino de Deus, Av. Bosque, 250 - Centro, Formosa - GO, 73801-340 (Em frente a rodoviária, Setor Bosque, Lote 250)";
+    const copyBtn = document.getElementById('copyAddressBtn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(fullAddress).then(() => {
+                alert("📍 Endereço copiado: " + fullAddress);
+            }).catch(() => {
+                alert("Endereço: " + fullAddress);
+            });
+        });
+    }
+
+    // Adicionar pequeno toque de flores flutuantes (opcional, apenas estético)
+    const addFlowerIcons = () => {
+        const container = document.querySelector('.content-inner');
+        if(!container) return;
+        const flowerSpans = ['🌸','🌼','🌻','🌺','🌸'];
+        // não exagerar, apenas um detalhe sutil no canto da igreja
+        const churchDiv = document.querySelector('.church-box');
+        if(churchDiv && !churchDiv.querySelector('.extra-flower-deco')) {
+            const littleFlower = document.createElement('div');
+            littleFlower.className = 'extra-flower-deco';
+            littleFlower.style.position = 'absolute';
+            littleFlower.style.bottom = '-12px';
+            littleFlower.style.left = '-8px';
+            littleFlower.style.fontSize = '1.2rem';
+            littleFlower.style.opacity = '0.7';
+            littleFlower.innerHTML = '🌸 🌼';
+            churchDiv.style.position = 'relative';
+            churchDiv.appendChild(littleFlower);
+            
+            const rightFlower = document.createElement('div');
+            rightFlower.style.position = 'absolute';
+            rightFlower.style.top = '-12px';
+            rightFlower.style.right = '-8px';
+            rightFlower.style.fontSize = '1.2rem';
+            rightFlower.style.opacity = '0.7';
+            rightFlower.innerHTML = '🌻 🌺';
+            churchDiv.appendChild(rightFlower);
+        }
+    };
+    addFlowerIcons();
+    
+    // garantir que o mapa seja responsivo
+    window.addEventListener('resize', () => {});
+</script>
+</body>
+</html>
